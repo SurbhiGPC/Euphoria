@@ -10,6 +10,9 @@ export const email = 'surbs81@gmail.com';
 export const linkedin = 'https://www.linkedin.com/in/surbhisingh1705';
 export function pageHead(title: string, description: string) { return { meta: [{ title: `${title} | Euphoria` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} | Euphoria` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }; }
 const nav = [{ to: '/', label: 'Home' }, { to: '/work', label: 'The Creative Edit' }, { to: '/about', label: 'Our approach' }, { to: '/budget', label: 'Wedding budgets' }, { to: '/contact', label: 'Contact' }] as const;
+export function PageCover({ eyebrow, title, description, image, imageAlt }: { eyebrow: string; title: React.ReactNode; description: string; image: string; imageAlt: string }) {
+ return <section className="page-cover"><img className="page-cover-image" src={image} alt={imageAlt} fetchPriority="high"/><div className="page-cover-inner"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p className="page-cover-copy">{description}</p></div></section>;
+}
 export function Header() {
  const [open,setOpen] = useState(false); const pathname = useRouterState({ select:s=>s.location.pathname });
  const links = nav.map(n=><Link key={n.to} to={n.to} onClick={()=>setOpen(false)} className={`nav-link ${pathname === n.to ? 'active' : ''}`}>{n.label}</Link>);
